@@ -1,0 +1,32 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../node_modules/.prisma/client"
+}
+
+model Generation {
+  id            String   @id @default(uuid())
+  topic         String
+  platform      String
+  tone          String
+  language      String
+  length        String
+  notes         String?
+  outputJson    String   // Stores the structured JSON: { title, hook, script, cta, description, hashtags }
+  model         String
+  promptVersion String
+  createdAt     DateTime @default(now())
+}
+
+model Preference {
+  id              String   @id @default(uuid())
+  defaultPlatform String
+  defaultTone     String
+  defaultLanguage String
+  defaultLength   String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
